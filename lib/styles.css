@@ -1,0 +1,36 @@
+[data-testid="stMainBlockContainer"] {max-width: 85rem; padding-top: 4rem; padding-bottom: 4rem;}
+[data-testid="stMetric"] {border:1px solid #8795c059; background:color-mix(in srgb,currentColor 2%,transparent); border-radius: 12px; padding: .8rem 1rem; height:100%;}
+[data-testid="stMetricLabel"] {font-weight: 600;}
+[data-testid="stMetricValue"] {font-size:clamp(1.45rem, 2.6vw, 2.1rem); font-weight:650; font-variant-numeric:tabular-nums;}
+
+[data-testid="stTabs"] [role="tab"] {font-weight:600;}
+.project-cover {display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,4rem); align-items:center; padding:clamp(1.5rem,4vw,3.25rem); border-radius:18px; color:white;}
+.project-cover * {box-sizing:border-box;}
+.project-cover .credit {color:#c9c7ff; margin:0 0 .85rem; font-size:.78rem; font-weight:650; letter-spacing:.075em; text-transform:uppercase;}
+.project-cover h1 {color:#fff; font-size:clamp(2.25rem,4vw,3.75rem); letter-spacing:-.045em; line-height:1.02; margin:0; padding:0; font-weight:650;}
+.project-cover .summary {color:#e6e7fc; font-size:1.02rem; line-height:1.55; margin:1rem 0 0; max-width:45ch;}
+@media(max-width:760px) {
+ [data-testid="stMainBlockContainer"] {padding:3.4rem 1rem 2rem;}
+ .project-cover {grid-template-columns:1fr;gap:1.2rem;border-radius:12px;}
+ :is(.st-key-summary,.st-key-results) [data-testid="stHorizontalBlock"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;}
+ :is(.st-key-summary,.st-key-results) [data-testid="stColumn"] {min-width:0;width:100%;}
+}
+.project-cover {background:linear-gradient(115deg,#131e40 23%,#282963 80%,#353478);}
+.monthly {border-left:1px solid #7578a6;padding-left:clamp(1rem,3vw,2.5rem);}
+.chart-label {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.94rem;}
+.chart-label span {font-size:.86rem;color:#ffda8d;font-weight:600;}
+.bars {display:grid;grid-template-columns:repeat(12,1fr);margin-top:1rem;}
+.month {text-align:center;color:#d4d9f8;font-size:clamp(.62rem,1vw,.77rem);font-variant-numeric:tabular-nums;}
+.month div {height:5.5rem;display:flex;justify-content:center;align-items:flex-end;border-bottom:1px solid #9c9eca;margin-bottom:.35rem;}
+.month i {width:62%;border-radius:4px 4px 0 0;background:#aaaaff;}
+.month:last-child i {background:#ffda8d;}
+
+[data-testid="stTabs"] [role="tablist"] {gap:1.7rem;}
+[data-testid="stTabs"] [role="tab"] p {font-weight:600;font-size:1rem;}
+@media(max-width:760px) {
+ .monthly {padding:1rem 0 0;border-left:0;border-top:1px solid #7578a6;}
+ .chart-label,.chart-label span {font-size:.78rem;}
+ .month div {height:3.5rem;}
+ [data-testid="stTabs"] [role="tablist"] {gap:.95rem;}
+ [data-testid="stTabs"] [role="tab"] p {font-size:.86rem;}
+}

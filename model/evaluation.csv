@@ -1,0 +1,17 @@
+period,model,mape_percent,mae,rmse
+Validation,Random Forest (tuned),10.311242,72.241061,105.216177
+Validation,Holt-Winters (tuned),10.410946,73.686526,108.172089
+Validation,SARIMA (tuned),10.518891,74.339151,108.576320
+Validation,Moving Average 14D (baseline),10.857992,77.039834,113.896282
+Validation,Moving Average 28D (baseline),10.888671,75.086118,106.126801
+Validation,Moving Average 7D (baseline),11.183361,79.295012,116.364463
+Validation,Seasonal Naive (baseline),12.109654,83.956522,115.991566
+Validation,Naive (baseline),12.604399,88.956522,126.496262
+Test,Holt-Winters (tuned),3.002804,23.497243,29.621570
+Test,SARIMA (tuned),3.155516,24.967552,32.195875
+Test,Random Forest (tuned),3.161546,25.176629,32.000120
+Test,Moving Average 7D (baseline),3.236739,25.702824,32.135081
+Test,Seasonal Naive (baseline),4.083716,32.208333,42.841277
+Test,Naive (baseline),4.740395,37.750000,45.718341
+Test,Moving Average 14D (baseline),9.804469,77.016060,81.397536
+Test,Moving Average 28D (baseline),17.990270,140.898622,144.672716

@@ -1,0 +1,48 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+kaggle.json
+*.pem
+*.key
+*.p12
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+.conda/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+*.log
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Keep transaction lines, local research outputs and user exports private.
+*.csv
+!/data/daily_orders_2019.csv
+/ecommerce_time_series_analysis/
+/REV14*.ipynb
+/model/*
+!/model/evaluation.csv
+!/model/sales_forecasting_rf_final.joblib
+/uploads/
+/exports/
+/outputs/
+*.zip
