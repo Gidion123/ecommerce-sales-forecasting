@@ -46,7 +46,7 @@ Choose **Upload CSV** and use **Download sample CSV** for a working 28-day examp
 
 | Input | Columns | Interpretation |
 | --- | --- | --- |
-| Daily totals | `date`, `orders` | One row per date in YYYY-MM-DD format. Include zero-order days. |
+| Daily totals | `date`, `orders` | Use both named columns and one row per date in YYYY-MM-DD format. Include zero-order days. |
 | Transactions | `Order Date`, `Order ID` | Count each order ID once per day. Days with no rows count as zero. If IDs are absent, each row counts as an order. |
 
 Use daily totals when possible. There is no need to upload names, addresses or payment details. Uploads supply recent observations to a model fitted on 2019 demand. Validate the model on your own history before using its estimates for staffing or inventory.
@@ -62,4 +62,18 @@ python -m jupyterlab sales_forecasting.ipynb
 
 The [daily series](data/daily_orders_2019.csv) contains only dates and order counts. Raw transactions and the original working notebook, which includes address samples, stay outside the public repository. See the [research notes](README_Sales_Forecasting.md) for data preparation, modeling decisions and limitations.
 
-Run `python -m unittest discover -s tests -v` to check transaction counts, input validation, January forecasts and dashboard behavior.
+## Code organization and tests
+
+[`app.py`](app.py) configures the page and connects the tabs. The [`ui/`](ui/) package owns Streamlit widgets, session state and charts. The [`lib/`](lib/) package can run without a Streamlit session.
+
+- [Order history](lib/history.py) converts daily totals or transaction lines to a complete daily series.
+- [Forecasting](lib/forecasting.py) builds training features and generates recursive predictions using the same lag windows and calendar encodings.
+- [Model and export functions](lib/model.py) align shorter histories with the training calendar and round predictions only for the table and CSV.
+
+Run the [test suite](tests/) from the project directory with the app environment active.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests compare training and inference features, check transaction counts and reproduce the January forecast with both the full history and the 28-day sample. Streamlit tests check that changing an upload or forecast horizon clears outdated results.
